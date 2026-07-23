@@ -8,11 +8,13 @@ import {
   Package,
   ShoppingCart,
   MessageSquare,
+  Tag,
   LogOut,
 } from "lucide-react";
 
 const NAV_ITEMS = [
   { href: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/admin/categories", label: "Categories", icon: Tag },
   { href: "/admin/products", label: "Products", icon: Package },
   { href: "/admin/orders", label: "Orders", icon: ShoppingCart },
   { href: "/admin/quotes", label: "Quotes & Messages", icon: MessageSquare },

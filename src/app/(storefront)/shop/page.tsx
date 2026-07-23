@@ -1,7 +1,6 @@
 import ProductCard from "@/components/storefront/ProductCard";
 import CategoryFilter from "@/components/storefront/CategoryFilter";
-import { getActiveProducts } from "@/lib/data";
-import { PRODUCT_CATEGORIES } from "@/lib/constants";
+import { getActiveProducts, getActiveCategories } from "@/lib/data";
 
 export const revalidate = 60;
 
@@ -13,13 +12,19 @@ export default async function ShopPage({
   const { category } = await searchParams;
 
   let products: Awaited<ReturnType<typeof getActiveProducts>> = [];
+  let categories: Awaited<ReturnType<typeof getActiveCategories>> = [];
+
   try {
-    products = await getActiveProducts({ category });
+    [products, categories] = await Promise.all([
+      getActiveProducts({ category }),
+      getActiveCategories(),
+    ]);
   } catch {
     products = [];
+    categories = [];
   }
 
-  const categoryLabel = PRODUCT_CATEGORIES.find((c) => c.slug === category)?.label;
+  const categoryLabel = categories.find((c) => c.slug === category)?.name;
 
   return (
     <div className="max-w-7xl mx-auto px-5 md:px-8 py-14">
@@ -39,7 +44,7 @@ export default async function ShopPage({
         .
       </p>
 
-      <CategoryFilter active={category} />
+      <CategoryFilter active={category} categories={categories} />
 
       {products.length === 0 ? (
         <div className="mt-16 text-center py-20 border border-dashed border-[var(--color-hairline)]">

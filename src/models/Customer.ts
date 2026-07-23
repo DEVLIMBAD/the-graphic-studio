@@ -14,6 +14,10 @@ export interface ICustomer extends mongoose.Document {
   passwordHash: string;
   phone?: string;
   savedAddress?: ISavedAddress;
+
+  resetPasswordToken?: string;
+  resetPasswordExpires?: Date;
+
   createdAt: Date;
 }
 
@@ -35,6 +39,8 @@ const CustomerSchema = new Schema<ICustomer>(
     passwordHash: { type: String, required: true },
     phone: { type: String },
     savedAddress: { type: SavedAddressSchema },
+    resetPasswordToken: { type: String },
+    resetPasswordExpires: { type: Date },
   },
   { timestamps: true }
 );

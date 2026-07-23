@@ -1,3 +1,4 @@
+import "../globals.css";
 import AdminSessionProvider from "@/components/admin/AdminSessionProvider";
 
 export const metadata = {
@@ -10,5 +11,11 @@ export default function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <AdminSessionProvider>{children}</AdminSessionProvider>;
+  return (
+    <html lang="en" className="h-full antialiased">
+      <body className="min-h-full bg-[var(--color-ink)] text-[var(--color-paper)]">
+        <AdminSessionProvider>{children}</AdminSessionProvider>
+      </body>
+    </html>
+  );
 }

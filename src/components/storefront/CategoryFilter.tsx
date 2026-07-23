@@ -1,10 +1,12 @@
 import Link from "next/link";
-import { PRODUCT_CATEGORIES } from "@/lib/constants";
+import type { CategoryData } from "@/lib/data";
 
 export default function CategoryFilter({
   active,
+  categories,
 }: {
   active?: string;
+  categories: CategoryData[];
 }) {
   return (
     <div className="flex flex-wrap gap-3">
@@ -18,7 +20,7 @@ export default function CategoryFilter({
       >
         All Designs
       </Link>
-      {PRODUCT_CATEGORIES.map((c) => (
+      {categories.map((c) => (
         <Link
           key={c.slug}
           href={`/shop?category=${c.slug}`}
@@ -28,7 +30,7 @@ export default function CategoryFilter({
               : "border-[var(--color-hairline)] text-[var(--color-paper)]/70 hover:border-[var(--color-bronze)]"
           }`}
         >
-          {c.label}
+          {c.name}
         </Link>
       ))}
     </div>

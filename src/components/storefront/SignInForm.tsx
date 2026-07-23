@@ -63,6 +63,15 @@ export default function SignInForm() {
           onChange={(e) => setPassword(e.target.value)}
         />
 
+        <div className="flex justify-end -mt-2">
+          <Link
+            href="/forgot-password"
+            className="text-sm text-[var(--color-gold)] hover:underline"
+          >
+            Forgot Password?
+          </Link>
+        </div>
+
         {error && <p className="text-sm text-[var(--color-danger)]">{error}</p>}
 
         <Button type="submit" disabled={loading} className="w-full">

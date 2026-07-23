@@ -16,27 +16,58 @@ export const authOptions: NextAuthOptions = {
         email: { label: "Email", type: "email" },
         password: { label: "Password", type: "password" },
       },
+      // async authorize(credentials) {
+      //   if (!credentials?.email || !credentials?.password) return null;
+
+      //   await connectDB();
+      //   const admin = await AdminUser.findOne({
+      //     email: credentials.email.toLowerCase(),
+      //   });
+      //   if (!admin) return null;
+
+      //   const isValid = await bcrypt.compare(
+      //     credentials.password,
+      //     admin.passwordHash
+      //   );
+      //   if (!isValid) return null;
+
+      //   return {
+      //     id: admin._id.toString(),
+      //     email: admin.email,
+      //     name: admin.name,
+      //   };
+      // },
       async authorize(credentials) {
-        if (!credentials?.email || !credentials?.password) return null;
+  if (!credentials?.email || !credentials?.password) {
+    console.log("Missing credentials");
+    return null;
+  }
 
-        await connectDB();
-        const admin = await AdminUser.findOne({
-          email: credentials.email.toLowerCase(),
-        });
-        if (!admin) return null;
+  await connectDB();
+  const admin = await AdminUser.findOne({
+    email: credentials.email.toLowerCase(),
+  });
+  console.log("Found admin:", admin);
 
-        const isValid = await bcrypt.compare(
-          credentials.password,
-          admin.passwordHash
-        );
-        if (!isValid) return null;
+  if (!admin) {
+    console.log("No admin found for email:", credentials.email);
+    return null;
+  }
 
-        return {
-          id: admin._id.toString(),
-          email: admin.email,
-          name: admin.name,
-        };
-      },
+  const isValid = await bcrypt.compare(
+    credentials.password,
+    admin.passwordHash
+  );
+  console.log("Password valid?", isValid);
+
+  if (!isValid) return null;
+
+  return {
+    id: admin._id.toString(),
+    email: admin.email,
+    name: admin.name,
+  };
+},
     }),
   ],
   callbacks: {
